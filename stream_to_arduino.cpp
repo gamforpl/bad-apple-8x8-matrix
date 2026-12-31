@@ -48,10 +48,12 @@ int main() {
         return 1;
     }
 
+    //reads fps of the vid
     double fps;
     fpsFile>>fps;
     fpsFile.close();
 
+    //opens serial port, change to your port if this dont work
     SerialPort serial;
     serial.Open("/dev/ttyUSB0");
     serial.SetBaudRate(BaudRate::BAUD_115200);
@@ -63,12 +65,10 @@ int main() {
     serial.ReadLine(response);
     cout << "connection: " << response << endl;
 
-
-
+    //counts how many lines in the file
     frameFile.seekg(0, ios::end);
     size_t numbersOfLines = frameFile.tellg();
     
-
     for(int frame = 0; frame < numbersOfLines/8; frame++){
         array<uint8_t, 8> frameArray;
 
@@ -83,6 +83,7 @@ int main() {
 
         //sends 8 bytes of data to arduino
         serial.Write(data);
+
         usleep(1000000/fps);
     }
         

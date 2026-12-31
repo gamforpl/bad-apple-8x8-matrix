@@ -85,7 +85,6 @@ void loop() {
         uint8_t frame[8];
         Serial.readBytes(frame, 8); //reads 8 bytes and stores it into frame
 
-        // Matrix8x8 frameMatrix(frame);
         currentFrame.ConvertBackToMatrix(frame);
         
     }

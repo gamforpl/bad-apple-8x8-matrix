@@ -10,6 +10,8 @@
 using namespace std;
 using namespace cv;
 
+const string VID_PATH = "badapple.mp4";
+
 class Matrix8x8{
     public:
         bool LedMatrix[8][8];
@@ -59,7 +61,7 @@ bool returnClass(Mat normalres, int currentSegmentCollumn, int currentSegmentRow
         for(int row = 0 + currentSegmentRow*height; row < height + currentSegmentRow*height; row++){
 
             //test values for 127, 80, 160, 190
-            if (normalres.at<uchar>(row, collumn)>127)
+            if (normalres.at<uchar>(row, collumn)>80)
             {
                 whiteVote++;
             }else{
@@ -68,6 +70,7 @@ bool returnClass(Mat normalres, int currentSegmentCollumn, int currentSegmentRow
         }
     }
 
+    //you can modify how much more each side must have votes for better effect, i leave it deafult
     if (whiteVote>blacVote)
     {
         return 1;
@@ -93,7 +96,7 @@ Matrix8x8 lowerRes(Mat normalRes){
 
 int main() {  
     //opens badapple file
-    VideoCapture vidFile("badapple.mp4");
+    VideoCapture vidFile(VID_PATH);
     
     //ios::binary tells to open it in binary mode not text, so we write bytes, not numbers or characters
     //by using this 0/1 in file will not take 1byte of memory bc they are not characters but bits
@@ -106,6 +109,7 @@ int main() {
         return -1;
     }
 
+    //saves the fps of the file
     double fps = vidFile.get(CAP_PROP_FPS);
     ofstream fpsFile("fps.txt");
     fpsFile<<fps;

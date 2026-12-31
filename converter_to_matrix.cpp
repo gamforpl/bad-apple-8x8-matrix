@@ -106,6 +106,11 @@ int main() {
         return -1;
     }
 
+    double fps = vidFile.get(CAP_PROP_FPS);
+    ofstream fpsFile("fps.txt");
+    fpsFile<<fps;
+    fpsFile.close();
+
     Mat frame;
 
     while (vidFile.read(frame))

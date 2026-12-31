@@ -10,6 +10,10 @@ compile_commands.json
 CTestTestfile.cmake
 _deps
 CMakeUserPresets.json
+conv
+stream
+badapple.bin
+fps.txt
 
 # CLion
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can

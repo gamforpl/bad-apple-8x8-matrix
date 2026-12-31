@@ -1,6 +1,8 @@
 # BAD APPLE ON 8x8 MATRIX
 Program for converting video into 8x8 matrix and then streaming it to arduino uno and playing it on matrix (in this case  [Bad Apple!!](https://www.youtube.com/watch?v=FtutLA63Cp8))
 
+Youtube video showcase: https://youtu.be/sOSdD2CCZEM
+
 ## USAGE
 Run `conv` to convert video into .bin file (`badapple.bin`) that has the matrix of this video, this will also make fps.txt with framerate of video (video must be named badapple.mp4 but you can change it in `converter_to_matrix.cpp` under `VID_PATH` at the top)
 
@@ -44,5 +46,3 @@ i dont have a schematic but i conected the 1088BS directly to the arduino UNO R3
 | 3       | 15      |
 | 2       | 16      |
 
-## VIDEO
-Youtube video showcase: https://youtu.be/sOSdD2CCZEM
